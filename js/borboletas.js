@@ -2,7 +2,7 @@
 (function(){
   const cv = document.getElementById("fx"), x = cv.getContext("2d");
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const asas = new Image(); let pronta = false; asas.onload = () => { pronta = true; }; asas.src = "img/asas.webp";
+  const asas = new Image(); let pronta = false; asas.onload = () => { pronta = true; }; asas.src = "img/asas.webp?v=2";
   let W = 0, H = 0, D = 1, ult = 0, modo = "envelope", vazio = true;
   const bs = [], luz = [], pet = [];
   const R = (a, b) => a + Math.random() * (b - a);
@@ -76,17 +76,15 @@
     }
     x.globalAlpha = 1;
   }
-  if (!calmo) requestAnimationFrame(passo);
+  requestAnimationFrame(passo);
 
   const OURO = ["#fff3cf", "#ffe2a0", "#ffd3e2", "#ffffff"];
   window.Borboletas = {
     envelope(){ if (calmo) return; moradora(0); moradora(1); },
     faiscas(cx, cy, r, n, forca){
-      if (calmo) return;
       for (let i = 0; i < n; i++){ const q = R(0, 6.28), v = R(.3, 1) * forca; luz.push({ x: cx + Math.cos(q) * r, y: cy + Math.sin(q) * r, vx: Math.cos(q) * v, vy: Math.sin(q) * v, s: R(2.5, 7), t: -R(0, .5), vida: R(.9, 2.3), g: R(0, 6), c: OURO[i % 4] }); }
     },
     revoada(cx, cy, esc){
-      if (calmo) return;
       const n = 26;
       for (let i = 0; i < n; i++){
         const q = i * 2.39996 + R(-.2, .2);

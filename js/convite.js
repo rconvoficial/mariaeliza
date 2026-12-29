@@ -4,31 +4,36 @@ const FESTA = new Date("2027-02-13T13:00:00-03:00").getTime();
 
 // ---------- abertura -> convite ----------
 const intro = document.getElementById("intro"), paginas = document.getElementById("paginas");
-const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let aberto = false, acabou = false, cena = null;
+let aberto = false, acabou = false, cena = null, pediu = false;
 function fim(){
   if (acabou) return; acabou = true; aberto = true;
   intro.hidden = true; paginas.classList.add("aberto", "livre"); Borboletas.jardim();
 }
 function abrir(){
-  if (aberto) return; aberto = true;
-  intro.classList.add("abrindo");
-  if (!cena || calmo){ fim(); return; }
-  cena.abrir(); setTimeout(fim, 7000); // segurança: o convite abre de qualquer jeito
+  if (aberto) return;
+  if (!cena){ pediu = true; return; } // tocou antes de carregar: abre assim que der
+  aberto = true; intro.classList.add("abrindo");
+  cena.abrir(); setTimeout(fim, 9000); // segurança: o convite abre de qualquer jeito
 }
 intro.addEventListener("click", abrir);
 paginas.scrollTop = 0;
-Abertura(document.getElementById("gl"), {
+const momentos = {
   luz(){ const c = cena.centro(); Sininhos(); Borboletas.faiscas(c.x, c.y, c.r, 34, 150 * c.esc); },
   revoada(){ const c = cena.centro(); Borboletas.revoada(c.x, c.y, c.esc); Borboletas.faiscas(c.x, c.y, c.r * .5, 70, 420 * c.esc); },
   mostra(){ paginas.classList.add("aberto"); },
   fim
-}).then(c => { cena = c; if (!aberto) Borboletas.envelope(); }).catch(() => { document.getElementById("gl").hidden = true; intro.querySelector(".fundo").style.filter = "none"; });
+};
+const pronta = c => { cena = c; intro.classList.add("pronta"); Borboletas.envelope(); if (pediu) abrir(); };
+const semGL = new URLSearchParams(location.search).has("css");
+(semGL ? Promise.reject() : Abertura(document.getElementById("gl"), momentos)).then(pronta).catch(() => {
+  if (acabou) return;
+  document.getElementById("gl").hidden = true; pronta(AberturaCSS(intro, momentos)); // plano B, com a mesma animação
+});
 
 // ---------- página de confirmação ----------
 const vista = document.getElementById("confirmar");
-function mostraVista(){ vista.hidden = false; requestAnimationFrame(() => vista.classList.add("on")); setTimeout(() => { if (vista.classList.contains("on")) Borboletas.modo("parado"); }, 450); }
-function escondeVista(){ vista.classList.remove("on"); Borboletas.modo("voando"); setTimeout(() => { if (!vista.classList.contains("on")) vista.hidden = true; }, 450); }
+function mostraVista(){ document.body.classList.add("form"); vista.hidden = false; requestAnimationFrame(() => vista.classList.add("on")); setTimeout(() => { if (vista.classList.contains("on")) Borboletas.modo("parado"); }, 450); }
+function escondeVista(){ document.body.classList.remove("form"); vista.classList.remove("on"); Borboletas.modo("voando"); setTimeout(() => { if (!vista.classList.contains("on")) vista.hidden = true; }, 450); }
 document.querySelectorAll('a[href="#confirmar"]').forEach(a => a.addEventListener("click", e => {
   e.preventDefault(); mostraVista();
   try { if (location.hash !== "#confirmar") history.pushState({ c: 1 }, "", "#confirmar"); } catch(_){}

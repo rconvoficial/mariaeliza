@@ -81,7 +81,7 @@
 
   // Devolve { abrir(), centro() }. cb.vivo: pronto; cb.luz / cb.revoada / cb.mostra / cb.fim: momentos da abertura
   window.Abertura = async function(cv, cb){
-    const [env, rel, selo] = await Promise.all(["img/envelope.jpg", "img/relevo.jpg", "img/selo.webp"].map(img));
+    const [env, rel, selo] = await Promise.all(["img/envelope.webp", "img/relevo.webp", "img/selo.webp"].map(img));
     const gl = cv.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true });
     if (!gl) throw new Error("sem webgl");
     const prog = (v, f) => {
@@ -102,11 +102,11 @@
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-    let esc = 1, w = 0, h = 0, D = 1, T0 = null, ab = null, parou = false; const feito = {};
+    let folga = 1, soma = 0, qtd = 0, antes = 0, esc = 1, w = 0, h = 0, D = 1, T0 = null, ab = null, parou = false; const feito = {};
     const tam = () => {
-      D = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * D; cv.height = h * D;
-      esc = w <= h ? Math.max(w / EW, h / EH) : h / EH; // celular: cobre a tela; computador: envelope inteiro
-      cv.parentNode.style.setProperty("--envh", EH * esc + "px");
+      D = Math.min(2, devicePixelRatio || 1) * folga; w = cv.clientWidth; h = cv.clientHeight; cv.width = w * D; cv.height = h * D;
+      esc = w <= h ? Math.max(w / EW, h / EH) : h * .92 / EH; // celular: cobre a tela; computador: envelope inteiro
+      cv.parentNode.style.setProperty("--envh", EH * esc + "px"); cv.parentNode.style.setProperty("--envw", EW * esc + "px");
     };
     addEventListener("resize", tam); tam();
     cv.addEventListener("webglcontextlost", () => { parou = true; cb.fim(); });
@@ -114,6 +114,8 @@
 
     function quadro(agora){
       if (parou) return; if (T0 === null) T0 = agora;
+      // computador lento: desenha em resolução menor para a animação não engasgar
+      if (antes){ soma += agora - antes; if (++qtd === 12){ if (soma / qtd > 34 && folga > .4){ folga *= .7; tam(); } soma = qtd = 0; } } antes = agora;
       const t = (agora - T0) / 1000, o = ab === null ? -1 : (agora - ab) / 1000;
       gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       const luz = suave(.9, 2.1, o) * (1 - suave(3.1, 4.7, o)), clarao = .95 * suave(1.35, 2, o) * (1 - suave(2.3, 3.9, o));
