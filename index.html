@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chá de bebê da Maria Eliza</title>
+<meta name="description" content="Nossa borboletinha está chegando! Sábado, 13 de fevereiro de 2027, às 13 horas.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#e3bcc6">
+<meta property="og:title" content="Chá de bebê da Maria Eliza">
+<meta property="og:description" content="Nossa borboletinha está chegando! Toque para abrir o convite.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rconvoficial.github.io/mariaeliza/">
+<meta property="og:image" content="https://rconvoficial.github.io/mariaeliza/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" type="image/png" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" as="image" href="img/envelope.jpg">
+<link rel="stylesheet" href="estilo.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<main id="paginas">
+  <section class="pg" id="convite" aria-label="Convite">
+    <div class="fundo" style="background-image:url(img/convite.jpg)"></div>
+    <div class="quadro">
+      <img src="img/convite.jpg" width="1152" height="2049" alt="Chá de bebê da Maria Eliza. Nossa borboletinha está chegando e queremos compartilhar essa alegria com você! Sábado, 13 de fevereiro de 2027, às 13 horas. Rua 70, lote 12, quadra 348, entre a rua 32 e a avenida 2, Jardim Atlântico, Itaipuaçu.">
+      <a class="setas" href="#presenca" aria-label="Ir para a confirmação de presença"><svg viewBox="0 0 62 66" fill="none" stroke="#dcb7c7" stroke-width="11" aria-hidden="true"><path d="M3 34 31 8l28 26M3 62l28-26 28 26"/></svg></a>
+    </div>
+  </section>
+  <section class="pg" id="presenca" aria-label="Confirme sua presença">
+    <div class="fundo" style="background-image:url(img/presenca.jpg)"></div>
+    <div class="quadro">
+      <img src="img/presenca.jpg" width="1152" height="2049" alt="Confirme sua presença. Observação: bebidas alcoólicas ficam a critério de cada convidado, sinta-se livre para trazer a sua.">
+      <a class="toque aqui" href="#confirmar" aria-label="Confirmar presença (aqui)"></a>
+      <a class="toque icone" href="#confirmar" aria-label="Confirmar presença"></a>
+    </div>
+  </section>
+</main>
+
+<button id="intro" type="button" aria-label="Abrir o convite">
+  <span class="fundo"></span>
+  <canvas id="gl"></canvas>
+  <span id="dica-selo">Toque no selo<br>para abrir</span>
+</button>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<section class="vista" id="confirmar" aria-label="Confirmar presença" hidden>
+  <div class="flores"></div>
+  <div class="cartao">
+    <button type="button" class="volta" id="volta">&larr; Voltar ao convite</button>
+    <div class="conta" role="timer" aria-label="Contagem regressiva para o chá">
+      <div><b id="d">--</b><span>dias</span></div><div><b id="h">--</b><span>horas</span></div><div><b id="m">--</b><span>min</span></div><div><b id="s">--</b><span>seg</span></div>
+    </div>
+    <h2>Chá de bebê da Maria Eliza</h2>
+    <p>Sábado, 13/02/2027, às 13h<br>Rua 70, lote 12, quadra 348 (entre a rua 32 e a av. 2), Jardim Atlântico, Itaipuaçu · <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+70+Quadra+348+Lote+12+Jardim+Atl%C3%A2ntico+Itaipua%C3%A7u+Maric%C3%A1+RJ" target="_blank" rel="noopener">Ver no mapa</a></p>
+
+    <form id="f" novalidate>
+      <label>Seu nome<input name="nome" autocomplete="name" maxlength="80"></label>
+      <label>1º acompanhante (opcional)<input name="acomp1" autocomplete="off" maxlength="80"></label>
+      <label>2º acompanhante (opcional)<input name="acomp2" autocomplete="off" maxlength="80"></label>
+      <label>Telefone com DDD<input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20"></label>
+      <p class="erro" id="erro" role="alert" hidden></p>
+      <button class="btn" type="submit">Confirmar presença</button>
+    </form>
+
+    <div class="pronto" id="pronto" hidden>
+      <p class="aviso" id="teste" hidden><strong>Modo de teste:</strong> a planilha ainda não foi ligada, então esta confirmação não foi salva.</p>
+      <img id="cartaoImg" alt="Cartão de presença confirmada" width="1600" height="800">
+      <p id="msg" role="status"></p>
+      <div class="linha">
+        <a class="btn" id="wa" href="#" target="_blank" rel="noopener" hidden>Enviar pelo WhatsApp</a>
+        <button class="btn" id="salvar" type="button">Salvar cartão</button>
+      </div>
+      <p class="miudo">Se o cartão não baixar, toque e segure na imagem e escolha <strong>Salvar imagem</strong>.</p>
+      <button type="button" class="link" id="corrigir">Corrigir meus dados</button>
+    </div>
+  </div>
+</section>
+
+<div class="folha" id="folha" hidden role="dialog" aria-modal="true" aria-label="Salvar cartão">
+  <div class="folha-c"><button class="folha-x" id="folhaX" type="button" aria-label="Fechar">&times;</button><div id="folhaC" style="display:grid;gap:12px"></div></div>
+</div>
+
+<button class="som" id="som" type="button" aria-pressed="false" aria-label="Ligar o som">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="ondas" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mudo" d="m16 10 4 4m0-4-4 4"/></svg>
+</button>
+
+<script src="config.js"></script>
+<script src="js/borboletas.js"></script>
+<script src="js/abertura.js"></script>
+<script src="js/som.js"></script>
+<script src="js/convite.js"></script>
+</body>
+</html>
