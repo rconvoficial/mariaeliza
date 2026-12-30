@@ -45,7 +45,7 @@ body{background:var(--papel);color:var(--tinta);font-family:var(--fonte);font-si
 #paginas{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth;scrollbar-width:none}
 #paginas::-webkit-scrollbar{display:none}
 .js #paginas:not(.livre){overflow:hidden}
-.pg{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;overflow:hidden;--alt:calc(var(--pw)*1.77865);
+.pg{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template:100%/100%;place-items:center;overflow:hidden;--alt:calc(var(--pw)*1.77865);
   background:var(--papel) url(img/arte1.webp) calc(50vw - var(--pw)/2) 50%/calc(var(--pw)*2) var(--alt) repeat-x}
 #presenca::before{content:"";position:absolute;left:calc(50% - var(--pw)/2);top:calc(50% - var(--alt)/2);width:var(--pw);height:var(--alt);background:url(img/arte2.webp) 0 0/100% 100%}
 @media (min-aspect-ratio:9/16){#presenca::before{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}}
